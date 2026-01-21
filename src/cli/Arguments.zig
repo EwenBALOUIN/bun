@@ -93,7 +93,7 @@ pub const runtime_params_ = [_]ParamType{
     clap.parseParam("--heap-prof                       Generate V8 heap snapshot on exit (.heapsnapshot)") catch unreachable,
     clap.parseParam("--heap-prof-name <STR>            Specify the name of the heap profile file") catch unreachable,
     clap.parseParam("--heap-prof-dir <STR>             Specify the directory where the heap profile will be saved") catch unreachable,
-    clap.parseParam("--heap-prof-text                  Generate text-based heap profile on exit (for CLI analysis)") catch unreachable,
+    clap.parseParam("--heap-prof-md                    Generate markdown heap profile on exit (for CLI analysis)") catch unreachable,
     clap.parseParam("--if-present                      Exit without an error if the entrypoint does not exist") catch unreachable,
     clap.parseParam("--no-install                      Disable auto install in the Bun runtime") catch unreachable,
     clap.parseParam("--install <STR>                   Configure auto-install behavior. One of \"auto\" (default, auto-installs when no node_modules), \"fallback\" (missing packages only), \"force\" (always).") catch unreachable,
@@ -857,7 +857,7 @@ pub fn parse(allocator: std.mem.Allocator, ctx: Command.Context, comptime cmd: C
         }
 
         const heap_prof_v8 = args.flag("--heap-prof");
-        const heap_prof_text = args.flag("--heap-prof-text");
+        const heap_prof_text = args.flag("--heap-prof-md");
 
         if (heap_prof_v8 or heap_prof_text) {
             ctx.runtime_options.heap_prof.enabled = true;
@@ -869,12 +869,12 @@ pub fn parse(allocator: std.mem.Allocator, ctx: Command.Context, comptime cmd: C
                 ctx.runtime_options.heap_prof.dir = dir;
             }
         } else {
-            // Warn if --heap-prof-name or --heap-prof-dir is used without --heap-prof or --heap-prof-text
+            // Warn if --heap-prof-name or --heap-prof-dir is used without --heap-prof or --heap-prof-md
             if (args.option("--heap-prof-name")) |_| {
-                Output.warn("--heap-prof-name requires --heap-prof or --heap-prof-text to be enabled", .{});
+                Output.warn("--heap-prof-name requires --heap-prof or --heap-prof-md to be enabled", .{});
             }
             if (args.option("--heap-prof-dir")) |_| {
-                Output.warn("--heap-prof-dir requires --heap-prof or --heap-prof-text to be enabled", .{});
+                Output.warn("--heap-prof-dir requires --heap-prof or --heap-prof-md to be enabled", .{});
             }
         }
 
